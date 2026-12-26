@@ -1,66 +1,62 @@
-*Firefox Security Toolkit*
-====================
-### A tool that transforms Firefox browsers into a penetration testing suite ###
+# Firefox Security Toolkit — Modernized Fork
 
+A curated toolkit for **authorized web application security testing**, based on [Mazin Ahmed's Firefox Security Toolkit](https://github.com/mazen160/Firefox-Security-Toolkit).
 
-# How? #
-It downloads the most important extensions, and install it on your browser. The used extensions has been chosen by a survey among the information security community. Based on it's results, *Firefox Security Toolkit* was made. Also, it allows you to download Burp Suite certificate and a large user-agent list for User-Agent Switcher. Making it one-click away to prepare your web-application testing browser.
+> **Status (December 2026):** This fork provides a safe, reviewable *launcher* for Firefox add-on pages. It no longer downloads pinned legacy XPI binaries, kills running Firefox sessions, or attempts to bypass the browser's installation confirmation. Install extensions manually from the Mozilla Add-ons store after reviewing their permissions.
 
-# How does it differ from well-known projects, such as *OWASP Mantra* and *Hcon STF*? #
-*OWASP Mantra* and *Hcon STF* are not regularly updated, and needs a lot of work in order to develop and maintain. Meanwhile, *Firefox Security Toolkit* does not need a additional maintaining, although I would be maintaining it for any issues/bugs if needed. The used extensions are downloaded from Mozilla Addons Store with its latest version, to ensure the best testing experience for the penetration tester.
+## Quick start
 
-# Who can use *Firefox Security Toolkit*? #
-Web-Application Penetration Testers, Information Security Learners, and basically anyone interested in web-application security.
+Requirements: Firefox (or Firefox ESR), Bash on Linux/macOS; a graphical browser session is needed to open add-on pages.
 
-# Compatibility #
-The project supports Linux/Unix environments.
+```bash
+bash ./firefox_security_toolkit.sh list
+bash ./firefox_security_toolkit.sh open core
+bash ./firefox_security_toolkit.sh open all
+```
 
-# Usage #
-bash ./firefox_security_toolkit.sh
+`list` only prints links. `open` opens the official add-on pages in Firefox **without installing** anything. The command intentionally does not alter profiles, trust stores, browser preferences, or existing Firefox processes.
 
-# Demo Video #
-[Demo Video](https://www.youtube.com/watch?v=0pD-tNrxrzY)
+## Curated Firefox extensions
 
-# Available Add-ons #
-* iMacros for Firefox (https://addons.mozilla.org/en-US/firefox/addon/imacros-for-firefox/)
-* User-Agent Switcher and Manager (https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/)
-* HackBar Quantum (https://addons.mozilla.org/en-US/firefox/addon/hackbar-quantum/)
-* HackBar V2 (https://addons.mozilla.org/en-US/firefox/addon/hackbar-free/)
-* HackTools (https://addons.mozilla.org/en-US/firefox/addon/hacktools/)
-* HTTP Header Live (https://addons.mozilla.org/en-US/firefox/addon/http-header-live/)
-* show-my-ip (https://addons.mozilla.org/en-US/firefox/addon/show-ip/)
-* FoxyProxy Standard (https://addons.mozilla.org/en-US/firefox/addon/foxyproxy-standard/)
-* Wappalyzer (https://addons.mozilla.org/en-US/firefox/addon/wappalyzer/)
-* Web Developer (https://addons.mozilla.org/en-US/firefox/addon/web-developer/)
-* Flagfox (https://addons.mozilla.org/en-US/firefox/addon/flagfox/)
-* Resurrect Pages (https://addons.mozilla.org/en-US/firefox/addon/resurrect-pages/)
-* JSONView (https://addons.mozilla.org/en-US/firefox/addon/jsonview/)
-* Flagfox (https://addons.mozilla.org/en-US/firefox/addon/flagfox/)
-* FoxyProxy Standard (https://addons.mozilla.org/en-US/firefox/addon/foxyproxy-standard/)
-* Google Dork Builder (https://addons.mozilla.org/en-US/firefox/addon/google-dork-builder/)
-* Disable WebRTC (https://addons.mozilla.org/en-US/firefox/addon/happy-bonobo-disable-webrtc/)
-* Copy PlainText (https://addons.mozilla.org/en-US/firefox/addon/copy-plaintext/)
-* Easy XSS (https://addons.mozilla.org/en-US/firefox/addon/easy-xss/)
-* CSRF spotter (https://addons.mozilla.org/en-US/firefox/addon/csrf-spotter/)
-* KNOXSS Community Edition (https://addons.mozilla.org/en-US/firefox/addon/knoxss-community-edition/)
-* XML Viewer Plus (https://addons.mozilla.org/en-US/firefox/addon/xml-viewer/)
-* Shodan.io (https://addons.mozilla.org/en-US/firefox/addon/shodan_io/)
+| Extension | Mozilla Add-ons | Purpose | Group |
+| --- | --- | --- | --- |
+| OWASP Penetration Testing Kit (PTK) | [Install page](https://addons.mozilla.org/en-US/firefox/addon/owasp-penetration-testing-kit/) | Browser-based interactive web application security testing | core |
+| HackBar V2 / HackBar Free | [Install page](https://addons.mozilla.org/en-US/firefox/addon/hackbar-free/) | DevTools requests, encodings and testing helpers | core |
+| HackTools | [Install page](https://addons.mozilla.org/en-US/firefox/addon/hacktools/) | Pentesting references and payload helpers | core |
+| Wappalyzer | [Install page](https://addons.mozilla.org/en-US/firefox/addon/wappalyzer/) | Technology identification | core |
+| FoxyProxy Standard | [Install page](https://addons.mozilla.org/en-US/firefox/addon/foxyproxy-standard/) | Route browser traffic through a testing proxy | core |
+| HTTP Header Live | [Install page](https://addons.mozilla.org/en-US/firefox/addon/http-header-live/) | Inspect HTTP headers | optional |
+| User-Agent Switcher and Manager | [Install page](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/) | Browser user-agent testing | optional |
+| Web Developer | [Install page](https://addons.mozilla.org/en-US/firefox/addon/web-developer/) | Web development diagnostics | optional |
+| Flagfox | [Install page](https://addons.mozilla.org/en-US/firefox/addon/flagfox/) | Domain/IP contextual information | optional |
 
-# Additions & Features #
-* Downloading Burp Suite certificate.
-* Downloading a large user-agent list for User-Agent Switcher.
+An add-on's inclusion is **not** an endorsement or a security audit. Its compatibility, permissions, privacy policy, release history, and license should be checked before installation. HackBar and PTK may overlap; minimize redundant high-privilege browser extensions.
 
+## Companion projects (not Firefox extensions)
 
-# **Legal Disclaimer** #
-This project is made for educational and ethical testing purposes only. Usage of Firefox Security Toolkit for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program.
+- [OWASP ZAP](https://github.com/zaproxy/zaproxy) — intercepting proxy, manual testing and DAST automation.
+- [Nikto](https://github.com/sullo/nikto) — web-server configuration and exposure scanner.
+- [Hack-Free/HackBar](https://github.com/Hack-Free/HackBar) — source repository linked by HackBar V2's Mozilla listing.
+- [FoxyProxy browser extension](https://github.com/foxyproxy/browser-extension) — source code linked by its Mozilla listing.
 
+These external projects are references only; this repository does not download, install or execute them.
 
-# **License** #
-The project is licensed under MIT License.
+## Security guidance
 
-# **Author** #
-*Mazin Ahmed*
-* Website: [https://mazinahmed.net](https://mazinahmed.net)
-* Email: *mazin AT mazinahmed DOT net*
-* Twitter: [https://twitter.com/mazen160](https://twitter.com/mazen160)
-* Linkedin: [http://linkedin.com/in/infosecmazinahmed](http://linkedin.com/in/infosecmazinahmed)
+- Use a **dedicated Firefox profile** for testing, with no personal or corporate sessions or stored credentials.
+- Review extension permissions and source code where available; many DevTools and proxy add-ons can inspect sensitive browser traffic.
+- Only intercept, scan, or modify applications you are authorized to test. Active scanning may change server-side state.
+- Install and trust a proxy CA certificate only via an explicit, carefully scoped manual process. Never install a test CA into a global trust store by default.
+- Treat add-on listing availability and project maintenance as dynamic. No auto-installation or automatic updates are performed by this script.
+
+## Legacy implementation
+
+The original v0.7 design and historical add-on list remain available in the repository history. See [CHANGELOG.txt](CHANGELOG.txt) for prior releases. This modernization deliberately replaces hardcoded historical download URLs instead of attempting to maintain their old binary versions.
+
+## Attribution and license
+
+Original author: **Mazin Ahmed** — [original repository](https://github.com/mazen160/Firefox-Security-Toolkit). Original project licensed under [MIT](LICENSE); preserve original attribution and license. Linked third-party add-ons and projects have their own licenses.
+
+## Legal disclaimer
+
+Use this toolkit only for lawful, explicitly authorized security assessments. You are responsible for complying with applicable laws, contracts and test scope.
